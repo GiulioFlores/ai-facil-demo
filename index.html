@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Fácil · Oportunidad por distrito</title>
+<style>
+/* Estructura y colores */
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f7;color:#132f38;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:#09393e;color:white;padding:24px 0 65px}
+.brandline,.head,.metric,.brand,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:750}
+.logo{display:flex;align-items:end;gap:3px}
+.logo i{background:#64e2c2;width:7px;height:13px;border-radius:3px}
+.logo i:nth-child(2){height:21px}.logo i:last-child{height:29px}
+.area{font-size:13px;color:#c1e8e2}
+h1{font-size:clamp(29px,3.5vw,44px);letter-spacing:-.04em;line-height:1.14;margin:32px 0 10px}
+p{margin:0;color:#516674}header p{color:#c6e4e1;font-size:16px}
+main.wrap{margin-top:-36px}
+section,article,#estado{background:white;border:1px solid #dfe7e8;border-radius:16px;padding:26px;box-shadow:0 3px 7px #14333b05}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{padding:20px 24px}
+.metric{font-weight:600;font-size:14px;color:#415864}
+svg{width:36px;height:36px;padding:7px;background:#dcf7ef;color:#096c62;border-radius:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+article:nth-child(2) svg{background:#e8efff;color:#335cac}
+article:last-child svg{background:#ffe9e7;color:#bb3734}
+strong{font-size:36px;letter-spacing:-1px;line-height:1.2}
+section{margin-top:20px}
+h2{font-size:22px;letter-spacing:-.5px;margin:0 0 4px;line-height:1.3}
+section p,footer{font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;white-space:nowrap;padding:5px 11px;border-radius:24px}
+.badge:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.t1{background:#ffedeb;color:#a32829;--dot:#df4945}
+.t2{background:#fff4cf;color:#795200;--dot:#d59507}
+.t3{background:#dcf8ea;color:#116247;--dot:#159763}
+/* El ancho de cada barra es proporcional al mayor valor visible. */
+#bars{margin-top:22px;display:grid;gap:13px}
+.bar{display:grid;grid-template-columns:215px 1fr 86px;gap:16px;align-items:center;font-size:14px;font-weight:550}
+.track{height:15px;border-radius:4px;background:#f1f4f5;overflow:hidden}
+.fill{height:100%;background:#e65750;border-radius:4px}
+.bar b{text-align:right}
+.legend{justify-content:flex-start;flex-wrap:wrap;margin:18px 0}
+select,button{font:inherit;padding:9px 14px;background:white;color:inherit;border:1px solid #afc1c4;border-radius:9px;cursor:pointer}
+select{min-width:140px;margin-left:8px}
+button{background:#09665f;color:white;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+th,td{padding:12px 10px;border-bottom:1px solid #e5ebec}
+th{font-size:13px;background:#f2f6f6;color:#405963}
+:is(th,td):is(:first-child,:nth-child(2),:last-child){text-align:left}
+td:first-child{font-weight:650}tbody tr:hover{background:#f7faf9}
+footer.wrap{padding:24px 0 40px}footer p+p{margin-top:5px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+.head{align-items:flex-start;flex-direction:column}
+.cards{gap:8px}article,section{padding:16px}
+.metric{align-items:start;flex-direction:column;gap:6px}
+strong{font-size:26px}
+.bar{grid-template-columns:165px 1fr 78px;gap:8px}
+table,tbody,td{display:block}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+thead tr,thead th{display:block;width:1px;height:1px;overflow:hidden;padding:0;border:0}
+tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #dce6e6;padding:16px 0}
+td{padding:0;text-align:left;border:0}
+td:first-child{font-size:18px;grid-column:1/-1}
+td:nth-child(2){grid-column:1/-1;margin-top:-9px;color:#516674}
+td:nth-child(n+3):before{content:attr(data-label);display:block;font-size:12px;color:#516674;margin-bottom:3px}
+}
+@media(max-width:600px){
+.area{font-size:11px}.brand{font-size:17px;gap:6px}
+header p{font-size:14px}
+.cards{grid-template-columns:1fr}
+article{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:13px}
+.metric{flex-direction:row;align-items:center;font-size:13px}
+strong{font-size:23px}
+.bar{grid-template-columns:1fr auto;font-size:13px;gap:4px}
+.track{grid-row:2;grid-column:1/-1;height:11px}
+h2{font-size:20px}.legend{gap:6px}
+.trafico{font-size:12px;padding:4px 8px}
+}
+/* Numerar el gráfico y mantener legibles las etiquetas en pantallas pequeñas. */
+#bars{counter-reset:puesto}
+.nombre{display:flex;gap:10px;align-items:baseline}
+.nombre:before{counter-increment:puesto;content:counter(puesto,decimal-leading-zero);font-size:12px;color:#526a72;font-weight:650}
+.fill{background:#d94640}
+:focus-visible{outline:3px solid #11796c;outline-offset:3px}
+@media(max-width:600px){
+  .bar b{grid-area:1/2}
+  .bar .nombre{grid-area:1/1}
+  .head label{display:flex;align-items:center;justify-content:space-between;width:100%}
+  select{font-size:16px}
+  td:nth-child(2){font-size:14px}
+  td:nth-child(odd):not(:first-child){padding-right:4px}
+  .legend{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+  .legend .badge{background:transparent;padding:0;gap:4px;font-size:11px}
+  .metric{align-items:center}
+  .metric svg{width:29px;height:29px;padding:5px}
+}
+@media(max-width:350px){.legend{display:flex}.brandline{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brandline"><span class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>AI Fácil</span><span class="area">Lima Metropolitana y Callao</span></div>
+<h1>¿Dónde está el público potencial de AI Fácil?</h1>
+<p>Compara el público estimado con los clientes actuales e identifica los distritos con menor penetración.</p>
+</div></header>
+<main class="wrap">
+<div id="estado" role="status"><span id="mensaje">Consultando los distritos en Supabase…</span><br><button hidden id="retry">Volver a intentar</button></div>
+<div id="panel" hidden>
+<div class="cards">
+<article><div class="metric">Público potencial total<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0M4 6a3 3 0 0 0 0 6m16-6a3 3 0 0 1 0 6M1 19q0-4 4-4m18 4q0-4-4-4"/></svg></div><strong id="potencial"></strong></article>
+<article><div class="metric">Clientes totales<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21a7 7 0 0 1 14 0m-1-10 3 3 5-6"/></svg></div><strong id="clientes"></strong></article>
+<article><div class="metric">Distritos en rojo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div><strong id="rojos"></strong></article>
+</div>
+<section><div class="head"><div><h2>Los 10 distritos en rojo con mayor público potencial</h2><p>Cada barra muestra el público estimado en personas.</p></div><span class="badge t1">Oportunidad</span></div>
+<div id="bars" role="list" aria-label="Distritos ordenados por público potencial"></div></section>
+<section><div class="head"><div><h2>Detalle por distrito</h2><p id="total" aria-live="polite"></p></div>
+<label>Provincia <select id="prov"><option>Todas</option><option>Lima</option><option>Callao</option></select></label></div>
+<div class="legend" id="leyenda"></div>
+<table aria-label="Distritos por penetración"><thead><tr><th>Distrito</th><th>Provincia</th><th>Público potencial</th><th>Clientes</th><th aria-sort="ascending">Penetración por 10 mil ↑</th><th>Semáforo</th></tr></thead><tbody id="filas"></tbody></table>
+</section></div></main>
+<footer class="wrap"><p>Fuente: Censos Nacionales de Población y Vivienda 2025, INEI. Los clientes de AI Fácil son sintéticos.</p>
+<p>El público potencial se estima multiplicando la población de 15 años a más por el porcentaje de hogares con internet fijo.</p></footer>
+<script src="config.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const numero=n=>n.toLocaleString('es-PE');
+const tasa=n=>n===null?'Sin dato':n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const niveles=['','Oportunidad','Por reforzar','Cubierto'];
+let datos=[];
+// Los textos de la vista se insertan como texto, nunca como código HTML.
+function agregar(padre,tipo,texto='',clase=''){
+  const nodo=document.createElement(tipo);
+  nodo.textContent=texto;
+  nodo.className=clase;
+  padre.append(nodo);
+  return nodo;
+}
+function etiqueta(padre,t){agregar(padre,'span',niveles[t],'badge trafico t'+t)}
+for(let t=1;t<=3;t++) etiqueta(el('leyenda'),t);
+// El filtro cambia solo la tabla. Los indicadores resumen ambas provincias.
+function tabla(){
+  const provincia=el('prov').value;
+  const lista=datos.filter(d=>provincia==='Todas'||d.provincia===provincia);
+  el('total').textContent=lista.length+' de '+datos.length+' distritos · De menor a mayor penetración';
+  el('filas').replaceChildren();
+  for(const d of lista){
+    const fila=agregar(el('filas'),'tr');
+    const valores=[d.distrito,d.provincia,numero(d.publico_potencial),numero(d.clientes),tasa(d.penetracion_x10mil)];
+    valores.forEach((v,i)=>agregar(fila,'td',v).dataset.label=['','','Público potencial','Clientes','Penetración por 10 mil'][i]);
+    const celda=agregar(fila,'td');
+    celda.dataset.label='Semáforo';
+    etiqueta(celda,d.tercil);
+  }
+}
+el('prov').onchange=tabla;
+function mostrar(){
+  datos.sort((a,b)=>(a.penetracion_x10mil??Infinity)-(b.penetracion_x10mil??Infinity)||a.distrito.localeCompare(b.distrito,'es'));
+  const rojos=datos.filter(d=>d.tercil===1).sort((a,b)=>b.publico_potencial-a.publico_potencial);
+  for(const k of ['publico_potencial','clientes']){
+    el(k==='clientes'?k:'potencial').textContent=numero(datos.reduce((s,d)=>s+d[k],0));
+  }
+  el('rojos').textContent=rojos.length;
+  el('bars').replaceChildren();
+  for(const d of rojos.slice(0,10)){
+    const fila=agregar(el('bars'),'div','','bar');
+    fila.setAttribute('role','listitem');
+    agregar(fila,'span',d.distrito,'nombre');
+    const pista=agregar(fila,'div','','track');
+    agregar(pista,'div','','fill').style.width=100*d.publico_potencial/(rojos[0].publico_potencial||1)+'%';
+    agregar(fila,'b',numero(d.publico_potencial));
+  }
+  if(!rojos.length) el('bars').textContent='Sin distritos en rojo.';
+  tabla();
+  el('estado').hidden=true;
+  el('panel').hidden=false;
+}
+// Consultar la vista con la clave publicable externa. No hay cifras de respaldo.
+async function cargar(){
+  el('retry').hidden=true;
+  el('mensaje').textContent='Consultando los distritos en Supabase…';
+  const control=new AbortController();
+  const limite=setTimeout(()=>control.abort(),15000);
+  let aviso='No se pudo conectar a Supabase. Revisa tu conexión a internet.';
+  try{
+    if(typeof SUPABASE_URL!=='string'||typeof SUPABASE_KEY!=='string'||!SUPABASE_KEY.startsWith('sb_publishable_')){
+      aviso='No se pudo leer la configuración. Revisa la URL y la clave publicable en config.js.';throw Error();
+    }
+    const url=SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/oportunidad_distrito?select=*';
+    const r=await fetch(url,{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY},signal:control.signal});
+    if(!r.ok){aviso='Supabase respondió con error '+r.status+'. Revisa la vista oportunidad_distrito y sus permisos de lectura.';throw Error()}
+    aviso='La vista no devolvió datos completos. Revisa la consulta y los permisos de lectura en Supabase.';
+    datos=await r.json();
+    // Algunos conectores entregan los decimales como texto. Conservar los nulos.
+    for(const d of datos){
+      for(const campo of ['publico_potencial','clientes','tercil','penetracion_x10mil']){
+        if(typeof d[campo]==='string' && d[campo].trim()) d[campo]=Number(d[campo]);
+      }
+    }
+    if(!Array.isArray(datos)||!datos.length||datos.some(d=>!d.distrito||!d.provincia||!Number.isFinite(d.publico_potencial)||!Number.isFinite(d.clientes)||![1,2,3].includes(d.tercil)||(d.penetracion_x10mil!==null&&!Number.isFinite(d.penetracion_x10mil))))throw Error();
+    mostrar();
+  }catch{
+    el('mensaje').textContent=aviso;
+    el('retry').hidden=false;
+  }finally{clearTimeout(limite)}
+}
+el('retry').onclick=cargar;
+cargar();
+</script>
+</body>
+</html>
+
